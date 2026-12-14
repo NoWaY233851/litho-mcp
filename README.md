@@ -34,7 +34,7 @@ The image appears inline under the tool call, captioned with the model, the aspe
 
 ## Deploy
 
-All commands run from a clone of this repository. Check flags against `npx vercel <command> --help` if your CLI version differs; these were checked against Vercel CLI 64.5.0 on 2026-10-18.
+All commands run from a clone of this repository. The Vercel CLI is not a dependency of this project, so `npx vercel` downloads the current release the first time it runs. The commands below were checked against Vercel CLI 64.5.0 on 2026-10-18; `npx vercel@64.5.0 <command>` runs that release. With another release, check flags against `npx vercel <command> --help`. In CLI 69.1.0 (checked on 2026-12-14 from its help output, without rerunning the commands), the `blob` commands name the `--store-id` flag `--store`, and `env add` documents `--environment <name>` in place of the positional environment used below, which it still accepts with a deprecation warning.
 
 1. Log in and create and link a project:
 
@@ -204,6 +204,8 @@ npx vercel dev      # run the function locally (needs the env vars)
 Tests never touch the network. Run `npm run hygiene` before every commit.
 
 `npx vercel link` writes `.env.local` with `BLOB_READ_WRITE_TOKEN` and `VERCEL_OIDC_TOKEN`, but no `BLOB_STORE_ID`. With Vercel CLI 64.5.0, `npx vercel blob` commands then fail with "VERCEL_OIDC_TOKEN and BLOB_STORE_ID must both be set, or both be unset". Remove the `VERCEL_OIDC_TOKEN` line, or pass the matching flags (`--rw-token`, or `--oidc-token` together with `--store-id`). Check the current behavior if your CLI version differs.
+
+`package.json` overrides the `zod` that `@vercel/cli-config` pins with the project's own version. That package arrives through `@vercel/blob` and `@vercel/oidc`, and the 4.1.11 it pins has a published advisory (GHSA-mrhx-c7xc-m3w5). Drop the override once `@vercel/blob` depends on a release that no longer pins it.
 
 Host-specific code stays behind small adapters so the core can move hosts. Only `src/deps.ts`, the Blob store adapter and the sharp thumbnailer import Vercel- or sharp-specific packages.
 
