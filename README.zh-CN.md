@@ -36,7 +36,7 @@ litho-mcp 是一个在 Vercel 上以单个 Node.js 函数运行的远程 [MCP](h
 
 ## 部署
 
-所有命令都在本仓库的克隆中运行。如果你的 CLI 版本不同，请用 `npx vercel <command> --help` 核对参数；以下命令于 2026-10-18 用 Vercel CLI 64.5.0 核对过。
+所有命令都在本仓库的克隆中运行。Vercel CLI 不是本项目的依赖，所以 `npx vercel` 第一次运行时会下载当前版本。以下命令于 2026-10-18 用 Vercel CLI 64.5.0 核对过；`npx vercel@64.5.0 <command>` 会运行该版本。使用其他版本时，请用 `npx vercel <command> --help` 核对参数。在 CLI 69.1.0（2026-12-14 依据其帮助输出核对，未重新运行命令）中，`blob` 命令的 `--store-id` 参数改名为 `--store`，`env add` 的帮助改用 `--environment <name>`，而不是下文使用的位置参数写法。如果位置参数被拒绝，请改传 `--environment production`。
 
 1. 登录，并创建和关联项目：
 
@@ -206,6 +206,8 @@ npx vercel dev      # 在本地运行函数（需要环境变量）
 测试从不联网。每次 commit 前都要运行 `npm run hygiene`。
 
 `npx vercel link` 会在 `.env.local` 中写入 `BLOB_READ_WRITE_TOKEN` 和 `VERCEL_OIDC_TOKEN`，但不会写入 `BLOB_STORE_ID`。在 Vercel CLI 64.5.0 下，`npx vercel blob` 命令随后会失败，提示“VERCEL_OIDC_TOKEN and BLOB_STORE_ID must both be set, or both be unset”。请删除 `VERCEL_OIDC_TOKEN` 这一行，或者传入对应的参数（`--rw-token`，或 `--oidc-token` 加 `--store-id`）。如果你的 CLI 版本不同，请核对当前的行为。
+
+`package.json` 用 override 把 `@vercel/cli-config` 锁定的 `zod` 换成本项目自己的版本。这个包是经由 `@vercel/blob` 和 `@vercel/oidc` 引入的，而它锁定的 4.1.11 有已公告的漏洞（GHSA-mrhx-c7xc-m3w5）。等 `@vercel/blob` 依赖的版本不再锁定它之后，就移除这个 override。
 
 与托管平台相关的代码都放在小型适配层（adapter）之后，使核心代码可以迁移到其他平台。只有 `src/deps.ts`、Blob store 适配层和 sharp 缩略图生成器会导入 Vercel 或 sharp 专属的包。
 
