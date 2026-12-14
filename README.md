@@ -34,7 +34,7 @@ The image appears inline under the tool call, captioned with the model, the aspe
 
 ## Deploy
 
-All commands run from a clone of this repository. The Vercel CLI is not a dependency of this project, so `npx vercel` downloads the current release the first time it runs. The commands below were checked against Vercel CLI 64.5.0 on 2026-10-18; `npx vercel@64.5.0 <command>` runs that release. With another release, check flags against `npx vercel <command> --help`. In CLI 69.1.0 (checked on 2026-12-14 from its help output, without rerunning the commands), the `blob` commands name the `--store-id` flag `--store`, and `env add` documents `--environment <name>` in place of the positional environment used below, which it still accepts with a deprecation warning.
+All commands run from a clone of this repository. The Vercel CLI is not a dependency of this project, so `npx vercel` downloads the current release the first time it runs. The commands below were checked against Vercel CLI 64.5.0 on 2026-10-18; `npx vercel@64.5.0 <command>` runs that release. With another release, check flags against `npx vercel <command> --help`. In CLI 69.1.0 (checked on 2026-12-14 from its help output, without rerunning the commands), the `blob` commands name the `--store-id` flag `--store`, and `env add` documents `--environment <name>` instead of the positional environment used below. If the positional form is rejected, pass `--environment production`.
 
 1. Log in and create and link a project:
 

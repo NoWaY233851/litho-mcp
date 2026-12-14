@@ -36,7 +36,7 @@ litho-mcp 是一个在 Vercel 上以单个 Node.js 函数运行的远程 [MCP](h
 
 ## 部署
 
-所有命令都在本仓库的克隆中运行。Vercel CLI 不是本项目的依赖，所以 `npx vercel` 第一次运行时会下载当前版本。以下命令于 2026-10-18 用 Vercel CLI 64.5.0 核对过；`npx vercel@64.5.0 <command>` 会运行该版本。使用其他版本时，请用 `npx vercel <command> --help` 核对参数。在 CLI 69.1.0（2026-12-14 依据其帮助输出核对，未重新运行命令）中，`blob` 命令的 `--store-id` 参数改名为 `--store`，`env add` 的帮助改用 `--environment <name>` 取代下文使用的位置参数写法；位置参数仍可使用，但会显示弃用警告。
+所有命令都在本仓库的克隆中运行。Vercel CLI 不是本项目的依赖，所以 `npx vercel` 第一次运行时会下载当前版本。以下命令于 2026-10-18 用 Vercel CLI 64.5.0 核对过；`npx vercel@64.5.0 <command>` 会运行该版本。使用其他版本时，请用 `npx vercel <command> --help` 核对参数。在 CLI 69.1.0（2026-12-14 依据其帮助输出核对，未重新运行命令）中，`blob` 命令的 `--store-id` 参数改名为 `--store`，`env add` 的帮助改用 `--environment <name>`，而不是下文使用的位置参数写法。如果位置参数被拒绝，请改传 `--environment production`。
 
 1. 登录，并创建和关联项目：
 
